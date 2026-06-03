@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Usuario {
+  id        Int        @id @default(autoincrement())
+  nome      String
+  email     String     @unique
+  senha     String
+  criadoEm  DateTime   @default(now())
+  consultas Consulta[]
+
+  @@map("usuarios")
+}
+
+model Especialidade {
+  id      Int      @id @default(autoincrement())
+  nome    String
+  medicos Medico[]
+
+  @@map("especialidades")
+}
+
+model Medico {
+  id              Int           @id @default(autoincrement())
+  nome            String
+  crm             String        @unique
+  telefone        String?
+  email           String?
+  valorConsulta   Decimal       @db.Decimal(10, 2)
+  criadoEm        DateTime      @default(now())
+  
+  especialidadeId Int
+  especialidade   Especialidade @relation(fields: [especialidadeId], references: [id], onDelete: Restrict)
+  
+  consultas       Consulta[]
+
+  @@map("medicos")
+}
+
+model Paciente {
+  id             Int        @id @default(autoincrement())
+  nome           String
+  cpf            String     @unique
+  telefone       String?
+  email          String?
+  dataNascimento DateTime?
+  criadoEm       DateTime   @default(now())
+  
+  consultas      Consulta[]
+
+  @@map("pacientes")
+}
+
+model Consulta {
+  id           Int      @id @default(autoincrement())
+  dataConsulta DateTime
+  observacao   String?  @db.Text
+  status       String   @default("AGENDADA")
+  valor        Decimal  @db.Decimal(10, 2)
+  criadoEm     DateTime @default(now())
+
+  pacienteId Int
+  paciente   Paciente @relation(fields: [pacienteId], references: [id], onDelete: Restrict)
+
+  medicoId   Int
+  medico     Medico   @relation(fields: [medicoId], references: [id], onDelete: Restrict)
+
+  usuarioId  Int
+  usuario    Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+
+  @@map("consultas")
+}

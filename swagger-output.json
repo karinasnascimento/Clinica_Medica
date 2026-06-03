@@ -1,0 +1,692 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "API Clínica Médica",
+    "description": "Documentação do sistema de agendamento de consultas da Clínica Médica.",
+    "version": "1.0.0"
+  },
+  "host": "localhost:3000",
+  "basePath": "/",
+  "schemes": [
+    "http"
+  ],
+  "paths": {
+    "/consultas/cadastrar": {
+      "post": {
+        "tags": [
+          "Consultas"
+        ],
+        "description": "Rota para agendar uma nova consulta vinculando Paciente, Médico e Usuário.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Dados da consulta para agendamento",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ConsultaInput"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/consultas/listar": {
+      "get": {
+        "tags": [
+          "Consultas"
+        ],
+        "description": "Rota que lista todas as consultas do sistema trazendo os dados completos das relações.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/consultas/listar/{id}": {
+      "get": {
+        "tags": [
+          "Consultas"
+        ],
+        "description": "Rota para buscar os detalhes de uma consulta específica pelo ID.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "ID da Consulta"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/consultas/atualizar/{id}": {
+      "put": {
+        "tags": [
+          "Consultas"
+        ],
+        "description": "Rota para atualizar informações gerais de uma consulta (data, valor, etc).",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "ID da Consulta"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Dados da consulta para alteração",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ConsultaInput"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/consultas/deletar/{id}": {
+      "delete": {
+        "tags": [
+          "Consultas"
+        ],
+        "description": "Rota para remover uma consulta do sistema.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "ID da Consulta"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/consultas/{id}/realizar": {
+      "patch": {
+        "tags": [
+          "Consultas"
+        ],
+        "description": "Muda o status da consulta informada para REALIZADA.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "ID da Consulta"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/consultas/{id}/cancelar": {
+      "patch": {
+        "tags": [
+          "Consultas"
+        ],
+        "description": "Muda o status da consulta informada para CANCELADA.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "ID da Consulta"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/especialidade/cadastrar": {
+      "post": {
+        "tags": [
+          "Especialidades"
+        ],
+        "description": "Rota para cadastrar uma nova especialidade médica (ex: Cardiologia, Pediatria).",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Nome da especialidade",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/EspecialidadeInput"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/especialidade/listar": {
+      "get": {
+        "tags": [
+          "Especialidades"
+        ],
+        "description": "Rota que lista todas as especialidades médicas cadastradas.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/medicos/cadastrar": {
+      "post": {
+        "tags": [
+          "Médicos"
+        ],
+        "description": "Rota para cadastrar um novo médico vinculando a uma especialidade existente.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Dados do médico para cadastro",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/MedicoInput"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/medicos/listar": {
+      "get": {
+        "tags": [
+          "Médicos"
+        ],
+        "description": "Rota que retorna a lista de todos os médicos junto com suas respectivas especialidades.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/medicos/listar/{id}": {
+      "get": {
+        "tags": [
+          "Médicos"
+        ],
+        "description": "Rota para buscar os detalhes de um médico específico pelo ID.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "ID do Médico"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/medicos/atualizar/{id}": {
+      "put": {
+        "tags": [
+          "Médicos"
+        ],
+        "description": "Rota para atualizar as informações de um médico.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "ID do Médico"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Dados do médico para atualização",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/MedicoInput"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/medicos/deletar/{id}": {
+      "delete": {
+        "tags": [
+          "Médicos"
+        ],
+        "description": "Rota para remover um médico do sistema.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "ID do Médico"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/pacientes/cadastrar": {
+      "post": {
+        "tags": [
+          "Pacientes"
+        ],
+        "description": "Rota para cadastrar un novo paciente.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Dados do paciente para cadastro",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/PacienteInput"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/pacientes/listar": {
+      "get": {
+        "tags": [
+          "Pacientes"
+        ],
+        "description": "Rota que retorna a lista de todos os pacientes.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/pacientes/listar/{id}": {
+      "get": {
+        "tags": [
+          "Pacientes"
+        ],
+        "description": "Rota para buscar um paciente específico pelo ID.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "ID do Paciente"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/pacientes/atualizar/{id}": {
+      "put": {
+        "tags": [
+          "Pacientes"
+        ],
+        "description": "Rota para atualizar os dados de um paciente existente.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "ID do Paciente"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Dados do paciente para atualização",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/PacienteInput"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/pacientes/deletar/{id}": {
+      "delete": {
+        "tags": [
+          "Pacientes"
+        ],
+        "description": "Rota para remover um paciente do sistema.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "ID do Paciente"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/usuarios/cadastrar": {
+      "post": {
+        "tags": [
+          "Usuários"
+        ],
+        "description": "Rota para cadastrar um novo usuário no sistema.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Dados do usuário",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/UsuarioInput"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/usuarios/listar": {
+      "get": {
+        "tags": [
+          "Usuários"
+        ],
+        "description": "Rota que lista todos os usuários cadastrados.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "UsuarioInput": {
+      "type": "object",
+      "properties": {
+        "nome": {
+          "type": "string",
+          "example": "Ana Souza"
+        },
+        "email": {
+          "type": "string",
+          "example": "ana.souza@email.com"
+        },
+        "senha": {
+          "type": "string",
+          "example": "senhaSegura123"
+        }
+      }
+    },
+    "PacienteInput": {
+      "type": "object",
+      "properties": {
+        "nome": {
+          "type": "string",
+          "example": "João da Silva"
+        },
+        "cpf": {
+          "type": "string",
+          "example": "123.456.789-00"
+        },
+        "telefone": {
+          "type": "string",
+          "example": "11988888888"
+        },
+        "email": {
+          "type": "string",
+          "example": "joao.silva@email.com"
+        },
+        "dataNascimento": {
+          "type": "string",
+          "example": "1995-03-20"
+        }
+      }
+    },
+    "EspecialidadeInput": {
+      "type": "object",
+      "properties": {
+        "nome": {
+          "type": "string",
+          "example": "Cardiologia"
+        }
+      }
+    },
+    "MedicoInput": {
+      "type": "object",
+      "properties": {
+        "nome": {
+          "type": "string",
+          "example": "Dr. Roberto Jefferson"
+        },
+        "crm": {
+          "type": "string",
+          "example": "123456-SP"
+        },
+        "telefone": {
+          "type": "string",
+          "example": "11999999999"
+        },
+        "email": {
+          "type": "string",
+          "example": "medico@clinica.com"
+        },
+        "valorConsulta": {
+          "type": "number",
+          "example": 250
+        },
+        "especialidadeId": {
+          "type": "number",
+          "example": 1
+        }
+      }
+    },
+    "ConsultaInput": {
+      "type": "object",
+      "properties": {
+        "dataConsulta": {
+          "type": "string",
+          "example": "2026-06-15T14:30:00.000Z"
+        },
+        "observacao": {
+          "type": "string",
+          "example": "Paciente necessita de retorno em 15 dias."
+        },
+        "status": {
+          "type": "string",
+          "example": "AGENDADA"
+        },
+        "valor": {
+          "type": "number",
+          "example": 250
+        },
+        "pacienteId": {
+          "type": "number",
+          "example": 1
+        },
+        "medicoId": {
+          "type": "number",
+          "example": 1
+        },
+        "usuarioId": {
+          "type": "number",
+          "example": 1
+        }
+      }
+    }
+  }
+}
