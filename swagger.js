@@ -10,25 +10,26 @@ const doc = {
   schemes: ['http'],
   definitions: {
     UsuarioInput: {
-      nome: "Ana Souza",
-      email: "ana.souza@email.com",
-      senha: "senhaSegura123"
+      nome: "Karina Souza",
+      email: "karina.souza@email.com",
+      senha: "senha",
+      perfil: "RECEPCIONISTA"
     },
     PacienteInput: {
-      nome: "João da Silva",
+      nome: "Sandra Mendes",
       cpf: "123.456.789-00",
       telefone: "11988888888",
-      email: "joao.silva@email.com",
+      email: "sandra.mendes@email.com",
       dataNascimento: "1995-03-20"
     },
     EspecialidadeInput: {
       nome: "Cardiologia"
     },
     MedicoInput: {
-      nome: "Dr. Roberto Jefferson",
+      nome: "Dr. Pedro Henrique",
       crm: "123456-SP",
       telefone: "11999999999",
-      email: "medico@clinica.com",
+      email: "pedro.medico@clinica.com",
       valorConsulta: 250.00,
       especialidadeId: 1
     },

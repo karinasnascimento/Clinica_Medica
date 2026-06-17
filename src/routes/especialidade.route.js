@@ -1,5 +1,5 @@
 const express = require("express");
-const route = Router();
+const route = express.Router();
 const { listar, cadastrar } = require("../controllers/especialidade.controller.js");
 
 route.post("/cadastrar", (req, res, next) => {

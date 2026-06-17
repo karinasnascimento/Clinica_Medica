@@ -580,15 +580,19 @@
       "properties": {
         "nome": {
           "type": "string",
-          "example": "Ana Souza"
+          "example": "Karina Souza"
         },
         "email": {
           "type": "string",
-          "example": "ana.souza@email.com"
+          "example": "karina.souza@email.com"
         },
         "senha": {
           "type": "string",
-          "example": "senhaSegura123"
+          "example": "senha"
+        },
+        "perfil": {
+          "type": "string",
+          "example": "RECEPCIONISTA"
         }
       }
     },
@@ -597,7 +601,7 @@
       "properties": {
         "nome": {
           "type": "string",
-          "example": "João da Silva"
+          "example": "Sandra Mendes"
         },
         "cpf": {
           "type": "string",
@@ -609,7 +613,7 @@
         },
         "email": {
           "type": "string",
-          "example": "joao.silva@email.com"
+          "example": "sandra.mendes@email.com"
         },
         "dataNascimento": {
           "type": "string",
@@ -631,7 +635,7 @@
       "properties": {
         "nome": {
           "type": "string",
-          "example": "Dr. Roberto Jefferson"
+          "example": "Dr. Pedro Henrique"
         },
         "crm": {
           "type": "string",
@@ -643,7 +647,7 @@
         },
         "email": {
           "type": "string",
-          "example": "medico@clinica.com"
+          "example": "pedro.medico@clinica.com"
         },
         "valorConsulta": {
           "type": "number",

@@ -1,4 +1,4 @@
-const express = require("js");
+const express = require("express");
 const route = express.Router();
 const { listar, cadastrar } = require("../controllers/usuario.controller.js");
 
